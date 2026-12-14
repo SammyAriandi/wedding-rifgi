@@ -1,57 +1,72 @@
 # Undangan Pernikahan — Rifgi & Idni
 
-Gaya: Ivory line-art — gading, coklat susu (#A38966), ornamen garis dengan parallax.
+Gaya **Arch line-art**: gading, coklat susu (#A38966), bingkai lengkung bergaris ganda dengan sulur merambat.
+Semua ornamen adalah gambar vektor (SVG) di dalam `index.html`, bergerak parallax dan "tergambar" saat muncul.
 
-Website undangan statis — murni HTML, CSS, dan JavaScript, tanpa build dan tanpa backend. Siap di-deploy ke Cloudflare Pages.
+Murni HTML, CSS, dan JavaScript — tanpa build, tanpa backend. Siap untuk Cloudflare Pages.
 
-## Struktur
+## Struktur halaman
+
+1. Sampul · nama tamu · Open Invitation
+2. Nama mempelai · hashtag · QS. Ar-Rum : 21
+3. Mempelai · orang tua · Instagram
+4. Save the Date · kalender · countdown · Add to Calendar
+5. Our Gallery (9 foto, bisa diperbesar)
+6. Tanggal dalam bingkai lengkung
+7. Akad Nikah · View Maps
+8. Resepsi · View Maps
+9. Wedding Gift · 2 rekening · Copy · konfirmasi via WhatsApp
+10. Wedding Filter
+11. Konfirmasi kehadiran (1–2 orang)
+12. Wedding Wish · Send · Show more comments
+13. Thank You
+
+## File
 
 ```
-index.html          ← struktur halaman & teks undangan
-style.css           ← seluruh tampilan
-script.js           ← parallax, sampul, musik, countdown, galeri, RSVP, ucapan
+index.html   ← struktur & semua teks
+style.css    ← tampilan (warna utama: --milk)
+script.js    ← pengaturan (blok CONFIG) & semua interaksi
 assets/
-  music.mp3         ← (tambahkan) lagu latar
-  bride.jpg         ← (tambahkan) foto mempelai wanita, potret
-  groom.jpg         ← (tambahkan) foto mempelai pria, potret
-  gallery/1.jpg … 8.jpg  ← (tambahkan) foto prewedding
+  music.mp3          ← (tambahkan) lagu latar
+  groom.jpg          ← (tambahkan) foto Rifgi, potret
+  bride.jpg          ← (tambahkan) foto Idni, potret
+  gallery/1.jpg … 9.jpg  ← (tambahkan) foto prewedding
 ```
 
-Semua aset bersifat opsional. Jika file tidak ada, halaman memakai ilustrasi bawaan,
-dan musik memakai melodi kotak musik yang dibuat otomatis.
-Tips: kompres foto (lebar ±1200px, < 300 KB) agar cepat dibuka di HP.
+Aset bersifat opsional: tanpa file, halaman memakai ilustrasi bawaan dan melodi kotak musik.
+Kompres foto (lebar ±1200px, < 300 KB) agar cepat dibuka di HP. Foto 1 tampil lebar dengan atas melengkung.
 
-## Mengubah isi
+## Yang perlu diisi
 
-Teks ada di `index.html`; countdown & lokasi file aset ada di `script.js` (blok `CONFIG`). Cari teks berikut untuk diganti:
-- Nama orang tua: ganti tanda `…` pada bagian Mempelai
-- Tanggal: `5 April 2027`, `05.04.2027`, `05 · 04 · 2027`
-- Countdown & kalender (`script.js`, blok `CONFIG`): `WEDDING_DATE`, `CAL_YEAR`, `CAL_MONTH`, `CAL_DAY` — kalender dibuat otomatis
-- Kalender Google: `dates=20270405T090000Z/20270405T160000Z` (jam dalam UTC = WIB − 7)
-- Lokasi: `The Crystal Horizon Villa`, alamat, dan link `maps.google.com/?q=...`
-- Rekening: `BCA`, `1234 5678 90`, `a.n. Idni`
-- Batas RSVP: `29 Maret 2027`
-- Hashtag: `#RifgiIdni`
-- Warna utama: ubah `--milk` di `style.css`
+Di `script.js` (blok `CONFIG`):
+- `WEDDING_DATE`, `CAL_YEAR`, `CAL_MONTH`, `CAL_DAY` — countdown & kalender
+- `CAL_START`, `CAL_END`, `CAL_PLACE` — Add to Calendar (jam UTC = WIB − 7)
+- `WA_NUMBER` — nomor WhatsApp untuk konfirmasi hadiah (format 62…)
+- `FILTER_LINK` — link filter Instagram
+
+Di `index.html`, cari dan ganti:
+- `…` — nama orang tua dan username Instagram (ganti juga `href="https://instagram.com/"` di bagian Mempelai)
+- `16.00 – 17.00 WIB`, `18.00 – 21.00 WIB` — jam acara
+- `The Crystal Horizon Villa`, `Jl. Contoh Raya No. 12…` dan link `maps.google.com/?q=…`
+- Nomor rekening `1234 5678 90`, `1230 0045 6789` dan nama pemiliknya
+- `Senin`, `05`, `April`, `2027`, `05 · 04 · 2027` — tanggal yang tampil
+- `29 Maret 2027` — batas konfirmasi
+- `#RifgiIdniForever` — hashtag
 
 ## Nama tamu personal
 
-Tambahkan `?to=` di akhir link:
-
 ```
-https://nama-proyek.pages.dev/?to=Bapak%20Budi%20%26%20Keluarga
+https://wedding-rifgi.pages.dev/?to=Bapak%20Budi%20%26%20Keluarga
 ```
-
 Spasi = `%20`, `&` = `%26`.
 
 ## Deploy ke Cloudflare Pages
 
-1. Push folder ini ke repository GitHub.
-2. Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git → pilih repo.
-3. Framework preset: **None**. Build command: *(kosong)*. Build output directory: `/`.
-4. Save and Deploy.
+Framework preset **None**, Build command kosong, Build output directory `/`.
+File `index.html` harus berada di folder paling atas repo.
 
-## Catatan RSVP & ucapan
+## Catatan
 
-RSVP dan ucapan disimpan di browser tamu (localStorage): tamu melihat jawabannya sendiri
-saat membuka ulang, tetapi data tidak terkirim ke mempelai.
+Konfirmasi kehadiran dan ucapan tersimpan di browser masing-masing tamu (tidak terkirim ke mempelai).
+Konfirmasi hadiah membuka WhatsApp dengan pesan terisi; bukti transfer dilampirkan tamu di sana.

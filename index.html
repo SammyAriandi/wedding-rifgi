@@ -6,17 +6,18 @@
 <title>The Wedding of Rifgi &amp; Idni</title>
 <meta name="description" content="Undangan pernikahan Rifgi &amp; Idni · Senin, 5 April 2027">
 <meta property="og:title" content="The Wedding of Rifgi &amp; Idni">
-<meta property="og:description" content="Senin, 5 April 2027 · The Crystal Horizon Villa">
-<meta name="claude:search" content="A minimalist, elegant wedding invitation website on ivory with milk-brown accents and thin line-art botanical sprigs that draw themselves and drift in parallax as you scroll. It opens with a cover and an Open Invitation button, then shows a verse, the couple, date with calendar and countdown, timeline, guest details with gift transfer, gallery with lightbox, RSVP and wishes. Similar to an undangan pernikahan digital.">
+<meta property="og:description" content="Senin, 5 April 2027">
+<meta name="claude:search" content="A minimalist wedding invitation website on ivory with milk-brown arch line-art frames and climbing botanical vines that draw themselves and move in parallax. Sections: cover with Open Invitation, verse, couple profiles, save the date countdown, gallery, framed date, akad and reception with maps, wedding gift with bank copy and WhatsApp confirmation, Instagram filter, RSVP, wishes and thank you. Similar to an undangan pernikahan digital template.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&family=Amiri&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="locked">
 
-<!-- Ornamen garis (dipakai ulang lewat <use>) -->
+<!-- ===== Elemen gambar (SVG line-art), dipakai ulang lewat <use> ===== -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
+<!-- ranting panjang -->
 <symbol id="branch" viewBox="0 0 220 90"><g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
 <path pathLength="1" d="M2 80 C50 70 90 40 140 34 S200 20 218 8"/>
 <path pathLength="1" d="M30 73 C26 60 34 52 44 50 C44 62 38 70 30 73Z"/>
@@ -27,6 +28,17 @@
 <path pathLength="1" d="M152 30 C162 36 172 34 178 28 C170 22 160 22 152 30Z"/>
 <path pathLength="1" d="M178 22 C178 12 186 6 196 6 C194 16 188 20 178 22Z"/>
 </g></symbol>
+<!-- sulur merambat (untuk sisi lengkung) -->
+<symbol id="vine" viewBox="0 0 60 220"><g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
+<path pathLength="1" d="M30 218 C14 180 44 150 28 110 C14 76 40 46 30 8"/>
+<path pathLength="1" d="M24 188 C10 186 4 176 6 166 C16 168 24 176 24 188Z"/>
+<path pathLength="1" d="M34 160 C48 156 54 146 52 136 C42 138 34 148 34 160Z"/>
+<path pathLength="1" d="M24 122 C10 118 6 108 8 98 C18 102 24 110 24 122Z"/>
+<path pathLength="1" d="M34 84 C46 80 52 70 50 60 C40 62 34 72 34 84Z"/>
+<path pathLength="1" d="M30 8 C25 3 26 -2 30 -4 C34 -2 35 3 30 8Z"/>
+<circle pathLength="1" cx="14" cy="140" r="2.4"/><circle pathLength="1" cx="44" cy="108" r="2.4"/>
+</g></symbol>
+<!-- tangkai daun -->
 <symbol id="sprig" viewBox="0 0 70 110"><g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
 <path pathLength="1" d="M35 108 C34 80 36 50 35 14"/>
 <path pathLength="1" d="M35 80 C22 76 14 66 14 56 C26 58 34 68 35 80Z"/>
@@ -34,6 +46,7 @@
 <path pathLength="1" d="M35 46 C24 42 18 34 18 26 C28 28 34 36 35 46Z"/>
 <path pathLength="1" d="M35 14 C30 8 31 3 35 1 C39 3 40 8 35 14Z"/>
 </g></symbol>
+<!-- bunga bertangkai -->
 <symbol id="bloom" viewBox="0 0 60 120"><g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
 <path pathLength="1" d="M30 118 C28 90 32 60 30 34"/>
 <path pathLength="1" d="M30 90 C20 86 14 78 16 70 C24 72 30 80 30 90Z"/>
@@ -41,115 +54,105 @@
 <path pathLength="1" d="M30 34 C20 34 12 28 12 20 C20 18 28 26 30 34 M30 34 C40 34 48 28 48 20 C40 18 32 26 30 34"/>
 <circle pathLength="1" cx="30" cy="30" r="2.5"/>
 </g></symbol>
+<!-- pembatas -->
+<symbol id="divider" viewBox="0 0 200 24"><g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
+<path pathLength="1" d="M2 12 H78 M122 12 H198"/>
+<path pathLength="1" d="M100 22 C92 16 92 8 100 2 C108 8 108 16 100 22Z"/>
+<path pathLength="1" d="M100 12 C90 12 84 6 82 2 C90 2 96 6 100 12 M100 12 C110 12 116 6 118 2 C110 2 104 6 100 12"/>
+<circle pathLength="1" cx="72" cy="12" r="2"/><circle pathLength="1" cx="128" cy="12" r="2"/>
+</g></symbol>
 <symbol id="heart" viewBox="0 0 24 22"><path d="M12 20C4 14 2 10 2 7a4.8 4.8 0 0 1 10-1.6A4.8 4.8 0 0 1 22 7c0 3-2 7-10 13z" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
+<symbol id="ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></g></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+<symbol id="gift" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="8" width="18" height="13"/><path d="M3 12h18M12 8v13M12 8C9 8 7 6.5 7 5s1.5-2 3-1 2 4 2 4zm0 0c3 0 5-1.5 5-3s-1.5-2-3-1-2 4-2 4z"/></g></symbol>
 </defs>
 </svg>
 
-<!-- Ornamen latar (desktop) -->
+<!-- ornamen latar (desktop) -->
 <div class="bg" aria-hidden="true">
-<svg class="o" style="top:8%;left:4%;width:260px;rotate:-12deg" data-sp="-0.12"><use href="#branch"/></svg>
-<svg class="o" style="bottom:10%;right:5%;width:240px;rotate:170deg" data-sp="-0.18"><use href="#branch"/></svg>
-<svg class="o" style="top:42%;right:12%;width:70px" data-sp="-0.28"><use href="#bloom"/></svg>
-<svg class="o" style="top:62%;left:11%;width:60px;rotate:14deg" data-sp="-0.22"><use href="#sprig"/></svg>
+<svg class="o" style="top:6%;left:3%;width:260px;rotate:-12deg" data-sp="-0.12"><use href="#branch"/></svg>
+<svg class="o" style="bottom:8%;right:4%;width:240px;rotate:170deg" data-sp="-0.18"><use href="#branch"/></svg>
+<svg class="o" style="top:40%;right:11%;width:70px" data-sp="-0.28"><use href="#bloom"/></svg>
+<svg class="o" style="top:60%;left:10%;width:60px;rotate:14deg" data-sp="-0.22"><use href="#sprig"/></svg>
 </div>
 
-<!-- SAMPUL -->
+<!-- ===== 1. SAMPUL ===== -->
 <div class="cover" id="cover" role="dialog" aria-modal="true" aria-label="Sampul undangan">
-<svg class="o draw" style="top:-6px;left:-20px;width:240px" data-sp="0"><use href="#branch"/></svg>
-<svg class="o draw" style="bottom:-4px;right:-24px;width:240px;rotate:180deg" data-sp="0"><use href="#branch"/></svg>
-<div class="cv">
+<div class="arch cv">
+<svg class="o draw vineL" style="width:46px" data-sp="0"><use href="#vine"/></svg>
+<svg class="o draw vineR" style="width:46px" data-sp="0"><use href="#vine"/></svg>
+<div class="arch-in">
 <p class="eyebrow">The Wedding of</p>
 <h1 class="names">Rifgi<span>&amp;</span>Idni</h1>
 <div class="rule"></div>
-<p class="date-s">Senin · 05 · 04 · 2027</p>
-<p class="to">Kepada Yth.<br>Bapak/Ibu/Saudara/i<strong id="guest">Tamu Undangan</strong></p>
-<button class="btn" id="open" type="button">Buka Undangan</button>
+<p class="date-s">05 · 04 · 2027</p>
 </div>
+</div>
+<p class="to">Kepada Yth.<br>Bapak/Ibu/Saudara/i<strong id="guest">Tamu Undangan</strong></p>
+<button class="btn" id="open" type="button">Open Invitation</button>
 </div>
 
 <main class="card">
 
-<!-- HERO -->
-<section class="hero sec" aria-label="Rifgi dan Idni">
-<svg class="o draw" style="top:18px;left:-26px;width:250px" data-sp="0.10"><use href="#branch"/></svg>
-<svg class="o draw" style="top:120px;right:22px;width:46px;rotate:12deg" data-sp="0.22"><use href="#sprig"/></svg>
-<svg class="o draw" style="bottom:70px;left:26px;width:44px;rotate:-10deg" data-sp="-0.14"><use href="#bloom"/></svg>
-<svg class="o draw" style="bottom:20px;right:-30px;width:230px;rotate:180deg" data-sp="0.16"><use href="#branch"/></svg>
-<div class="hero-in" id="heroIn">
+<!-- ===== 2. HASHTAG & AYAT ===== -->
+<section class="sec hero">
+<svg class="o draw" style="top:10px;left:-30px;width:240px" data-sp="0.10"><use href="#branch"/></svg>
+<svg class="o draw" style="bottom:10px;right:-30px;width:240px;rotate:180deg" data-sp="0.12"><use href="#branch"/></svg>
+<div class="arch a-big rv" id="heroArch">
+<svg class="o draw vineL" style="width:50px" data-sp="0.06"><use href="#vine"/></svg>
+<svg class="o draw vineR" style="width:50px" data-sp="0.06"><use href="#vine"/></svg>
+<div class="arch-in">
 <p class="eyebrow">We are getting married</p>
 <h2 class="names big">Rifgi<span>&amp;</span>Idni</h2>
 <div class="rule"></div>
-<p class="date-s">05 · 04 · 2027</p>
+<p class="date-s">#RifgiIdniForever</p>
 </div>
-<a class="scroll" href="#verse" aria-label="Gulir ke bawah"><span></span></a>
-</section>
-
-<!-- AYAT -->
-<section class="sec verse" id="verse">
-<svg class="o draw" style="top:30px;right:30px;width:40px;rotate:20deg" data-sp="0.18"><use href="#sprig"/></svg>
-<div class="rv">
-<svg class="hrt" aria-hidden="true"><use href="#heart"/></svg>
+</div>
+<div class="verse rv">
+<svg class="div draw" aria-hidden="true"><use href="#divider"/></svg>
+<p class="ar" lang="ar" dir="rtl">وَمِنْ اٰيٰتِهٖٓ اَنْ خَلَقَ لَكُمْ مِّنْ اَنْفُسِكُمْ اَزْوَاجًا لِّتَسْكُنُوْٓا اِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَّوَدَّةً وَّرَحْمَةً ۗاِنَّ فِيْ ذٰلِكَ لَاٰيٰتٍ لِّقَوْمٍ يَّتَفَكَّرُوْنَ</p>
 <blockquote>“Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sungguh, pada yang demikian itu benar-benar terdapat tanda-tanda bagi kaum yang berpikir.”</blockquote>
 <cite>QS. Ar-Rum : 21</cite>
 </div>
 </section>
 
-<!-- MEMPELAI -->
-<section class="sec couple">
-<svg class="o draw" style="top:300px;left:-30px;width:200px;rotate:8deg" data-sp="0.12"><use href="#branch"/></svg>
-<svg class="o draw" style="bottom:240px;right:18px;width:46px;rotate:-14deg" data-sp="0.2"><use href="#bloom"/></svg>
+<!-- ===== 3. MEMPELAI ===== -->
+<section class="sec tone couple">
+<svg class="o draw" style="top:26px;right:24px;width:44px;rotate:12deg" data-sp="0.2"><use href="#sprig"/></svg>
+<svg class="o draw" style="top:46%;left:-34px;width:200px;rotate:8deg" data-sp="0.12"><use href="#branch"/></svg>
 <div class="rv"><p class="eyebrow">Bride &amp; Groom</p><h2>Mempelai</h2>
-<p class="lead">Dengan memohon rahmat dan ridho-Nya, kami bermaksud menyelenggarakan pernikahan putra-putri kami.</p></div>
-<div class="pp rv"><div class="pf" id="pfM"><span>R</span></div><h3>Rifgi</h3><p class="role">Mempelai Pria</p><p>Putra dari Bapak …<br>&amp; Ibu …</p></div>
+<p class="lead">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami.</p></div>
+<div class="pp rv">
+<div class="arch photo" id="pfM"><svg class="o draw vineL" style="width:34px" data-sp="0.08"><use href="#vine"/></svg><div class="arch-in"><span>R</span></div></div>
+<h3>Rifgi</h3><p class="role">Mempelai Pria</p>
+<p class="par">Putra dari Bapak …<br>&amp; Ibu …</p>
+<a class="ig" href="https://instagram.com/" target="_blank" rel="noopener"><svg><use href="#ig"/></svg>@…</a>
+</div>
 <p class="amp rv" aria-hidden="true">&amp;</p>
-<div class="pp rv"><div class="pf" id="pfW"><span>I</span></div><h3>Idni</h3><p class="role">Mempelai Wanita</p><p>Putri dari Bapak …<br>&amp; Ibu …</p></div>
+<div class="pp rv">
+<div class="arch photo" id="pfW"><svg class="o draw vineR" style="width:34px" data-sp="0.08"><use href="#vine"/></svg><div class="arch-in"><span>I</span></div></div>
+<h3>Idni</h3><p class="role">Mempelai Wanita</p>
+<p class="par">Putri dari Bapak …<br>&amp; Ibu …</p>
+<a class="ig" href="https://instagram.com/" target="_blank" rel="noopener"><svg><use href="#ig"/></svg>@…</a>
+</div>
 </section>
 
-<!-- TANGGAL -->
-<section class="sec tone">
-<svg class="o draw" style="top:24px;left:20px;width:44px;rotate:-18deg" data-sp="0.2"><use href="#sprig"/></svg>
-<svg class="o draw" style="bottom:30px;right:-24px;width:200px;rotate:190deg" data-sp="0.12"><use href="#branch"/></svg>
-<div class="rv"><p class="eyebrow">Save the date</p><h2>Senin, 5 April 2027</h2></div>
-<div class="cal rv"><p class="m">April 2027</p><div class="grid" id="cal"></div></div>
+<!-- ===== 4. SAVE THE DATE ===== -->
+<section class="sec">
+<svg class="o draw" style="top:30px;left:22px;width:44px;rotate:-18deg" data-sp="0.2"><use href="#bloom"/></svg>
+<svg class="o draw" style="bottom:-20px;right:-28px;width:200px;rotate:190deg" data-sp="0.1"><use href="#branch"/></svg>
+<div class="rv"><p class="eyebrow">Counting the days</p><h2>Save the Date</h2></div>
+<div class="cal rv"><p class="m"></p><div class="grid" id="cal"></div></div>
 <div class="rv">
 <div class="cd" aria-label="Hitung mundur"><div><b id="cdD">–</b><span>Hari</span></div><div><b id="cdH">–</b><span>Jam</span></div><div><b id="cdM">–</b><span>Menit</span></div><div><b id="cdS">–</b><span>Detik</span></div></div>
-<a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Pernikahan%20Rifgi%20%26%20Idni&amp;dates=20270405T090000Z/20270405T160000Z&amp;location=The%20Crystal%20Horizon%20Villa" target="_blank" rel="noopener">Simpan ke Kalender</a>
+<a class="btn" id="addCal" href="#" target="_blank" rel="noopener">Add to Calendar</a>
 </div>
 </section>
 
-<!-- RANGKAIAN ACARA -->
-<section class="sec">
-<svg class="o draw" style="top:40px;right:24px;width:44px;rotate:10deg" data-sp="0.22"><use href="#bloom"/></svg>
-<div class="rv"><p class="eyebrow">The Day</p><h2>Rangkaian Acara</h2></div>
-<ol class="tl rv">
-<li><time>16.00</time><div><h3>Akad Nikah</h3><p>Khusus keluarga inti</p></div></li>
-<li><time>18.00</time><div><h3>Resepsi</h3><p>Makan malam bersama</p></div></li>
-<li><time>20.00</time><div><h3>Sesi Foto</h3><p>Bersama keluarga &amp; sahabat</p></div></li>
-<li><time>22.00</time><div><h3>Potong Kue</h3><p>Penutup acara</p></div></li>
-</ol>
-<div class="venue rv">
-<p class="eyebrow">Location</p>
-<h3>The Crystal Horizon Villa</h3>
-<p>Jl. Contoh Raya No. 12, Bogor, Jawa Barat</p>
-<a class="btn" href="https://maps.google.com/?q=The+Crystal+Horizon+Villa" target="_blank" rel="noopener">Buka Google Maps</a>
-</div>
-</section>
-
-<!-- INFORMASI TAMU -->
-<section class="sec tone left">
-<svg class="o draw" style="top:-26px;left:-34px;width:170px;rotate:6deg" data-sp="0.06"><use href="#branch"/></svg>
-<div class="rv center"><p class="eyebrow">All the Details</p><h2>Informasi Tamu</h2></div>
-<div class="gi rv"><span class="n">01</span><div><h3>Dress Code</h3><p>Formal dan elegan dalam nuansa netral.</p><div class="sw" aria-label="Warna: coklat susu, krem, gading"><i style="background:#A38966"></i><i style="background:#D9CBB6"></i><i style="background:#F4EEE5"></i></div></div></div>
-<div class="gi rv"><span class="n">02</span><div><h3>Lokasi &amp; Parkir</h3><p>Area parkir tersedia di dalam villa. Mohon hadir 30 menit sebelum acara.</p><a class="btn sm" href="https://maps.google.com/?q=The+Crystal+Horizon+Villa" target="_blank" rel="noopener">Buka Google Maps</a></div></div>
-<div class="gi rv"><span class="n">03</span><div><h3>Tanda Kasih</h3><p>Doa restu Anda adalah karunia terindah. Bila ingin memberi tanda kasih:</p>
-<div class="bank"><p class="b">BCA</p><p class="no" id="acc">1234 5678 90</p><p class="an">a.n. Idni</p><button class="btn sm" id="copy" type="button">Salin Nomor Rekening</button></div>
-<p class="ok" id="cpok" aria-live="polite"></p></div></div>
-</section>
-
-<!-- GALERI -->
-<section class="sec" id="gallery">
-<svg class="o draw" style="top:34px;left:22px;width:42px;rotate:-12deg" data-sp="0.22"><use href="#sprig"/></svg>
-<div class="rv"><p class="eyebrow">Moments</p><h2>Our Gallery</h2><p class="lead">Sepenggal cerita kami, sebelum babak baru dimulai.</p></div>
+<!-- ===== 5. GALERI ===== -->
+<section class="sec tone" id="gallery">
+<svg class="o draw" style="top:30px;right:22px;width:42px;rotate:12deg" data-sp="0.22"><use href="#sprig"/></svg>
+<div class="rv"><p class="eyebrow">Where our forever begins</p><h2>Our Gallery</h2></div>
 <div class="gw rv" id="gw"></div>
 </section>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Galeri foto">
@@ -160,9 +163,77 @@
 <p class="ct" id="lbc"></p>
 </div>
 
-<!-- RSVP -->
+<!-- ===== 6–8. TANGGAL, AKAD, RESEPSI ===== -->
+<section class="sec events">
+<svg class="o draw" style="top:0;left:-30px;width:230px" data-sp="0.1"><use href="#branch"/></svg>
+<div class="arch ev rv">
+<svg class="o draw vineL" style="width:44px" data-sp="0.08"><use href="#vine"/></svg>
+<svg class="o draw vineR" style="width:44px" data-sp="0.08"><use href="#vine"/></svg>
+<div class="arch-in">
+<p class="eyebrow">Senin</p>
+<p class="ev-d">05</p>
+<p class="ev-m">April</p>
+<p class="date-s">2027</p>
+</div>
+</div>
+<div class="evc rv">
+<svg class="div draw" aria-hidden="true"><use href="#divider"/></svg>
+<h2>Akad Nikah</h2>
+<p class="time">16.00 – 17.00 WIB</p>
+<p class="place"><strong>The Crystal Horizon Villa</strong>Jl. Contoh Raya No. 12, Bogor, Jawa Barat</p>
+<a class="btn sm" href="https://maps.google.com/?q=The+Crystal+Horizon+Villa" target="_blank" rel="noopener"><svg class="ic"><use href="#pin"/></svg>View Maps</a>
+</div>
+<div class="evc rv">
+<svg class="div draw" aria-hidden="true"><use href="#divider"/></svg>
+<h2>Resepsi</h2>
+<p class="time">18.00 – 21.00 WIB</p>
+<p class="place"><strong>The Crystal Horizon Villa</strong>Jl. Contoh Raya No. 12, Bogor, Jawa Barat</p>
+<a class="btn sm" href="https://maps.google.com/?q=The+Crystal+Horizon+Villa" target="_blank" rel="noopener"><svg class="ic"><use href="#pin"/></svg>View Maps</a>
+</div>
+<svg class="o draw" style="bottom:20px;right:24px;width:44px;rotate:10deg" data-sp="0.2"><use href="#bloom"/></svg>
+</section>
+
+<!-- ===== 9. WEDDING GIFT ===== -->
+<section class="sec tone" id="giftSec">
+<svg class="o draw" style="top:24px;left:22px;width:42px;rotate:-14deg" data-sp="0.2"><use href="#sprig"/></svg>
+<div class="rv">
+<svg class="gi-ic" aria-hidden="true"><use href="#gift"/></svg>
+<p class="eyebrow">Wedding Gift</p><h2>Tanda Kasih</h2>
+<p class="lead">Kehadiran dan doa restu Anda sudah lebih dari cukup bagi kami. Namun bila Anda ingin memberi tanda kasih, kami menyediakan amplop digital.</p>
+<button class="btn" id="giftBtn" type="button" aria-expanded="false" aria-controls="giftBox">Amplop Digital</button>
+</div>
+<div class="giftbox" id="giftBox" hidden>
+<div class="bank"><p class="b">BCA</p><p class="no" data-no>1234 5678 90</p><p class="an">a.n. Idni</p><button class="btn sm copy" type="button">Copy</button></div>
+<div class="bank"><p class="b">Mandiri</p><p class="no" data-no>1230 0045 6789</p><p class="an">a.n. Rifgi</p><button class="btn sm copy" type="button">Copy</button></div>
+<p class="ok" id="cpok" aria-live="polite"></p>
+<form id="gf2" class="conf" novalidate>
+<p class="eyebrow" style="margin:0">Confirmation Form</p>
+<input type="text" name="nm" placeholder="Nama pengirim" aria-label="Nama pengirim" autocomplete="name">
+<div class="seg"><label><input type="radio" name="bank" value="BCA" checked><span>BCA</span></label><label><input type="radio" name="bank" value="Mandiri"><span>Mandiri</span></label></div>
+<input type="text" name="amt" inputmode="numeric" placeholder="Nominal (Rp)" aria-label="Nominal">
+<p class="err" id="ger" role="alert"></p>
+<button class="btn solid" type="submit">Konfirmasi via WhatsApp</button>
+<p class="hint">Bukti transfer dapat dilampirkan di percakapan WhatsApp yang terbuka.</p>
+</form>
+</div>
+</section>
+
+<!-- ===== 10. WEDDING FILTER ===== -->
+<section class="sec">
+<svg class="o draw" style="top:30px;right:-30px;width:190px;rotate:200deg" data-sp="0.12"><use href="#branch"/></svg>
+<div class="rv"><p class="eyebrow">Wedding Filter</p><h2>Abadikan Momen</h2>
+<p class="lead">Bagikan kebahagiaan bersama kami dengan filter Instagram spesial di hari pernikahan.</p></div>
+<div class="phone rv" aria-hidden="true">
+<div class="arch mini"><div class="arch-in"><p class="names sm">Rifgi<span>&amp;</span>Idni</p></div></div>
+<svg class="o draw" style="bottom:22px;left:10px;width:40px" data-sp="0"><use href="#sprig"/></svg>
+<svg class="o draw" style="bottom:22px;right:10px;width:40px;scale:-1 1" data-sp="0"><use href="#sprig"/></svg>
+</div>
+<a class="btn rv" id="filterLink" href="https://instagram.com/" target="_blank" rel="noopener"><svg class="ic"><use href="#ig"/></svg>Coba Filter</a>
+</section>
+
+<!-- ===== 11. RSVP ===== -->
 <section class="sec tone" id="rsvp">
-<svg class="o draw" style="bottom:-30px;left:-30px;width:180px;rotate:-4deg" data-sp="0.06"><use href="#branch"/></svg>
+<svg class="o draw" style="bottom:-24px;left:-30px;width:180px;rotate:-4deg" data-sp="0.06"><use href="#branch"/></svg>
 <div class="rv">
 <p class="eyebrow">Will you join us?</p><h2>Konfirmasi Kehadiran</h2>
 <p class="lead">Mohon konfirmasi sebelum 29 Maret 2027.</p>
@@ -172,7 +243,7 @@
 <fieldset><legend>Kehadiran</legend><div class="seg">
 <label><input type="radio" name="att" value="yes" checked><span>Hadir</span></label>
 <label><input type="radio" name="att" value="no"><span>Berhalangan</span></label></div></fieldset>
-<fieldset id="gf"><legend>Jumlah tamu</legend><div class="seg">
+<fieldset id="gfs"><legend>Jumlah tamu</legend><div class="seg">
 <label><input type="radio" name="guests" value="1" checked><span>1 orang</span></label>
 <label><input type="radio" name="guests" value="2"><span>2 orang</span></label></div></fieldset>
 <button class="btn solid" type="submit">Kirim Konfirmasi</button>
@@ -181,32 +252,39 @@
 </div>
 </section>
 
-<!-- UCAPAN -->
+<!-- ===== 12. WEDDING WISH ===== -->
 <section class="sec">
 <svg class="o draw" style="top:30px;right:22px;width:44px;rotate:14deg" data-sp="0.2"><use href="#bloom"/></svg>
 <div class="rv">
-<p class="eyebrow">Wishes</p><h2>Doa &amp; Ucapan</h2>
+<p class="eyebrow">Wedding Wish</p><h2>Doa &amp; Ucapan</h2>
 <form id="wf" novalidate>
 <input type="text" id="wn" placeholder="Nama" aria-label="Nama" autocomplete="name">
 <textarea id="wm" placeholder="Tulis doa dan ucapan untuk kedua mempelai" aria-label="Ucapan" maxlength="500"></textarea>
 <p class="err" id="wer" role="alert"></p>
-<button class="btn solid" type="submit">Kirim Ucapan</button>
+<button class="btn solid" type="submit">Send</button>
 </form>
 <ul class="wl" id="wl"></ul>
 <p class="empty" id="we">Belum ada ucapan. Jadilah yang pertama.</p>
+<button class="btn sm" id="more" type="button" hidden>Show more comments</button>
 </div>
 </section>
 
-<!-- PENUTUP -->
-<section class="sec close">
+<!-- ===== 13. THANK YOU ===== -->
+<section class="sec tone close">
 <svg class="o draw" style="top:-30px;left:-30px;width:220px" data-sp="0.06"><use href="#branch"/></svg>
 <svg class="o draw" style="bottom:-36px;right:-30px;width:220px;rotate:180deg" data-sp="0.06"><use href="#branch"/></svg>
 <div class="rv">
-<p class="lead">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
-<p class="eyebrow" style="margin-top:34px">Kami yang berbahagia</p>
+<p class="eyebrow">Thank you</p>
+<p class="lead">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kami.</p>
+<div class="arch mid">
+<svg class="o draw vineL" style="width:40px" data-sp="0.05"><use href="#vine"/></svg>
+<svg class="o draw vineR" style="width:40px" data-sp="0.05"><use href="#vine"/></svg>
+<div class="arch-in">
+<p class="eyebrow">With love and joy</p>
 <h2 class="names">Rifgi<span>&amp;</span>Idni</h2>
-<div class="rule"></div>
-<p class="date-s">#RifgiIdni · 05.04.2027</p>
+</div>
+</div>
+<p class="date-s" style="margin-top:28px">#RifgiIdniForever · 05.04.2027</p>
 </div>
 </section>
 </main>

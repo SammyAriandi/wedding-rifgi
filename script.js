@@ -1,13 +1,19 @@
-/* Undangan Pernikahan — script.js */
+/* Undangan Pernikahan Rifgi & Idni — script.js */
 
 /* ====== PENGATURAN ====== */
 const CONFIG = {
-  WEDDING_DATE: '2027-04-05T16:00:00+07:00', // untuk hitung mundur
-  CAL_YEAR: 2027, CAL_MONTH: 4, CAL_DAY: 5,   // kalender (bulan 1-12)
+  WEDDING_DATE: '2027-04-05T16:00:00+07:00',      // untuk hitung mundur
+  CAL_YEAR: 2027, CAL_MONTH: 4, CAL_DAY: 5,        // kalender (bulan 1-12)
+  CAL_TITLE: 'Pernikahan Rifgi & Idni',
+  CAL_START: '20270405T090000Z',                   // jam UTC = WIB - 7
+  CAL_END:   '20270405T140000Z',
+  CAL_PLACE: 'The Crystal Horizon Villa, Bogor',
+  WA_NUMBER: '6281234567890',                      // nomor WhatsApp konfirmasi hadiah (format 62...)
+  FILTER_LINK: 'https://instagram.com/',           // link filter Instagram
   MUSIC: 'assets/music.mp3',
-  BRIDE_PHOTO: 'assets/bride.jpg',
   GROOM_PHOTO: 'assets/groom.jpg',
-  GALLERY: [1,2,3,4,5,6,7,8].map(n => `assets/gallery/${n}.jpg`)
+  BRIDE_PHOTO: 'assets/bride.jpg',
+  GALLERY: [1,2,3,4,5,6,7,8,9].map(n => `assets/gallery/${n}.jpg`)
 };
 
 (() => {
@@ -21,50 +27,53 @@ try {
   if (g && g.trim()) $('guest').textContent = g.trim().slice(0, 60);
 } catch (e) {}
 
+/* link dari pengaturan */
+$('addCal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+  + '&text=' + encodeURIComponent(CONFIG.CAL_TITLE)
+  + '&dates=' + CONFIG.CAL_START + '/' + CONFIG.CAL_END
+  + '&location=' + encodeURIComponent(CONFIG.CAL_PLACE);
+$('filterLink').href = CONFIG.FILTER_LINK;
+
 /* kalender */
 (() => {
   const {CAL_YEAR:y, CAL_MONTH:m, CAL_DAY:day} = CONFIG;
-  const first = new Date(y, m - 1, 1), lead = (first.getDay() + 6) % 7;
+  const lead = (new Date(y, m - 1, 1).getDay() + 6) % 7;
   const dim = new Date(y, m, 0).getDate(), prev = new Date(y, m - 1, 0).getDate();
   let h = ['Sn','Sl','Rb','Km','Jm','Sb','Mg'].map(d => `<b>${d}</b>`).join('');
   for (let i = lead; i > 0; i--) h += `<span class="o2">${prev - i + 1}</span>`;
   for (let d = 1; d <= dim; d++) h += d === day
     ? `<span class="d" aria-label="${d}, hari pernikahan"><svg><use href="#heart"/></svg>${d}</span>`
     : `<span>${d}</span>`;
-  const total = lead + dim;
-  for (let d = 1; d <= (7 - total % 7) % 7; d++) h += `<span class="o2">${d}</span>`;
+  for (let d = 1; d <= (7 - (lead + dim) % 7) % 7; d++) h += `<span class="o2">${d}</span>`;
   $('cal').innerHTML = h;
   const months = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
   document.querySelector('.cal .m').textContent = `${months[m - 1]} ${y}`;
 })();
 
-/* galeri: placeholder lalu ganti foto bila ada */
+/* galeri: ilustrasi sementara, diganti foto bila file ada */
 const ph = i => `<span class="phx"><span><svg viewBox="0 0 70 110"><use href="#sprig"/></svg>Foto ${i + 1}</span></span>`;
-$('gw').innerHTML = CONFIG.GALLERY.map((_, i) => `<button class="ph" type="button" data-i="${i}" aria-label="Lihat foto ${i + 1}">${ph(i)}</button>`).join('');
+$('gw').innerHTML = CONFIG.GALLERY.map((_, i) => `<button class="ph" type="button" aria-label="Lihat foto ${i + 1}">${ph(i)}</button>`).join('');
 const tiles = [...document.querySelectorAll('.ph')];
 function tryImg(src, ok) { if (!src) return; const im = new Image(); im.onload = () => ok(im); im.src = src; }
 tiles.forEach((t, i) => tryImg(CONFIG.GALLERY[i], im => { im.alt = `Foto ${i + 1}`; im.loading = 'lazy'; t.replaceChildren(im); }));
-tryImg(CONFIG.BRIDE_PHOTO, im => { im.alt = 'Mempelai wanita'; $('pfW').replaceChildren(im); });
-tryImg(CONFIG.GROOM_PHOTO, im => { im.alt = 'Mempelai pria'; $('pfM').replaceChildren(im); });
+tryImg(CONFIG.GROOM_PHOTO, im => { im.alt = 'Rifgi'; $('pfM').querySelector('.arch-in').replaceChildren(im); });
+tryImg(CONFIG.BRIDE_PHOTO, im => { im.alt = 'Idni'; $('pfW').querySelector('.arch-in').replaceChildren(im); });
 
 /* parallax */
 const layers = [...document.querySelectorAll('[data-sp]')].filter(e => +e.dataset.sp);
-const heroIn = $('heroIn');
 let ticking = false;
 function draw() {
   ticking = false;
   const vh = innerHeight;
   for (const e of layers) {
-    const host = e.closest('.sec') || e.parentElement;
-    const r = (e.parentElement.classList.contains('bg') ? document.body : host).getBoundingClientRect();
-    if (host !== document.body && (r.bottom < -400 || r.top > vh + 400)) continue;
-    const d = e.parentElement.classList.contains('bg') ? -scrollY : (r.top + r.height / 2 - vh / 2);
+    if (e.parentElement.classList.contains('bg')) {
+      e.style.transform = `translate3d(0,${(-scrollY * e.dataset.sp).toFixed(1)}px,0)`;
+      continue;
+    }
+    const r = (e.closest('.sec') || e.parentElement).getBoundingClientRect();
+    if (r.bottom < -400 || r.top > vh + 400) continue;
+    const d = r.top + r.height / 2 - vh / 2;
     e.style.transform = `translate3d(0,${(d * e.dataset.sp).toFixed(1)}px,0)`;
-  }
-  const hr = heroIn.parentElement.getBoundingClientRect();
-  if (hr.bottom > 0) {
-    heroIn.style.transform = `translate3d(0,${(-hr.top * 0.35).toFixed(1)}px,0)`;
-    heroIn.style.opacity = Math.max(0, 1 + hr.top / (hr.height * 0.8)).toFixed(2);
   }
 }
 const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(draw); } };
@@ -73,7 +82,7 @@ if (!reduce) { addEventListener('scroll', req, {passive: true}); addEventListene
 /* muncul saat terlihat (teks & garis) */
 const io = new IntersectionObserver(es => {
   for (const x of es) if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); }
-}, {threshold: 0.15});
+}, {threshold: 0.12});
 const observeAll = () => document.querySelectorAll('main .rv, main .draw').forEach(e => io.observe(e));
 
 /* musik: file mp3, cadangan melodi kotak musik */
@@ -116,7 +125,7 @@ function stopMusic() { audio.pause(); clearInterval(timer); timer = null; setOn(
 $('mus').addEventListener('click', () => $('mus').classList.contains('on') ? stopMusic() : startMusic());
 
 /* sampul */
-requestAnimationFrame(() => document.querySelectorAll('.cover .draw').forEach(e => e.classList.add('in')));
+requestAnimationFrame(() => setTimeout(() => document.querySelectorAll('.cover .draw').forEach(e => e.classList.add('in')), 100));
 $('open').addEventListener('click', () => {
   $('cover').classList.add('gone');
   document.body.classList.remove('locked');
@@ -138,19 +147,40 @@ function tick() {
 }
 tick(); setInterval(tick, 1000);
 
-/* salin rekening */
-$('copy').addEventListener('click', async () => {
-  const no = $('acc').textContent.replace(/\s/g, '');
-  try { await navigator.clipboard.writeText(no); $('cpok').textContent = 'Nomor rekening disalin.'; }
+/* wedding gift */
+$('giftBtn').addEventListener('click', () => {
+  const box = $('giftBox'), open = box.hidden;
+  box.hidden = !open;
+  $('giftBtn').setAttribute('aria-expanded', open);
+  if (open) box.querySelectorAll('.rv').forEach(e => e.classList.add('in'));
+});
+document.querySelectorAll('.copy').forEach(btn => btn.addEventListener('click', async () => {
+  const el = btn.parentElement.querySelector('[data-no]');
+  const no = el.textContent.replace(/\s/g, '');
+  const bank = btn.parentElement.querySelector('.b').textContent;
+  try { await navigator.clipboard.writeText(no); $('cpok').textContent = `Nomor rekening ${bank} disalin.`; btn.textContent = 'Copied'; }
   catch (e) {
-    $('cpok').textContent = 'Salin manual: ' + no;
-    const r = document.createRange(); r.selectNodeContents($('acc'));
+    $('cpok').textContent = `Salin manual: ${no}`;
+    const r = document.createRange(); r.selectNodeContents(el);
     getSelection().removeAllRanges(); getSelection().addRange(r);
   }
-  setTimeout(() => $('cpok').textContent = '', 4000);
+  setTimeout(() => { $('cpok').textContent = ''; btn.textContent = 'Copy'; }, 3000);
+}));
+const gf = $('gf2');
+gf.amt.addEventListener('input', () => {
+  const v = gf.amt.value.replace(/\D/g, '');
+  gf.amt.value = v ? Number(v).toLocaleString('id-ID') : '';
+});
+gf.addEventListener('submit', e => {
+  e.preventDefault();
+  const name = gf.nm.value.trim(), amt = gf.amt.value.trim();
+  if (!name) { $('ger').textContent = 'Mohon isi nama pengirim.'; gf.nm.focus(); return; }
+  $('ger').textContent = '';
+  const msg = `Halo Rifgi & Idni, saya ${name} telah mengirim tanda kasih melalui ${gf.bank.value}${amt ? ' sebesar Rp ' + amt : ''}. Berikut bukti transfernya.`;
+  window.open(`https://wa.me/${CONFIG.WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
 });
 
-/* lightbox */
+/* lightbox galeri */
 let cur = 0;
 function showLb(i) {
   cur = (i + tiles.length) % tiles.length;
@@ -175,7 +205,7 @@ $('lb').addEventListener('touchend', e => { const d = e.changedTouches[0].client
 
 /* RSVP (tersimpan di perangkat tamu) */
 const f = $('f'), sec = $('rsvp'), KEY = 'wedding-rsvp';
-const syncGuests = () => { $('gf').style.display = f.att.value === 'yes' ? '' : 'none'; };
+const syncGuests = () => { $('gfs').style.display = f.att.value === 'yes' ? '' : 'none'; };
 f.addEventListener('change', syncGuests);
 function showThanks(d) {
   $('ty').textContent = d.att === 'yes'
@@ -196,18 +226,19 @@ f.addEventListener('submit', e => {
   try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
   showThanks(d);
 });
-f.nm.addEventListener('input', () => $('er').textContent = '');
 $('ag').addEventListener('click', () => { sec.classList.remove('sent'); f.nm.focus(); });
 
-/* Doa & ucapan (tersimpan di perangkat tamu) */
-const WK = 'wedding-wishes';
-let wishes = [];
+/* wedding wish (tersimpan di perangkat tamu) */
+const WK = 'wedding-wishes', PAGE = 5;
+let wishes = [], shown = PAGE;
 try { wishes = JSON.parse(localStorage.getItem(WK) || '[]'); } catch (e) {}
 function renderW() {
-  $('wl').innerHTML = wishes.map(w => `<li><b>${esc(w.n)}</b><time>${esc(w.t)}</time><p>${esc(w.m)}</p></li>`).join('');
-  $('we').style.display = wishes.length ? 'none' : '';
+  $('wl').innerHTML = wishes.slice(0, shown).map(w => `<li><b>${esc(w.n)}</b><time>${esc(w.t)}</time><p>${esc(w.m)}</p></li>`).join('');
+  $('we').hidden = wishes.length > 0;
+  $('more').hidden = wishes.length <= shown;
 }
 renderW();
+$('more').addEventListener('click', () => { shown += PAGE; renderW(); });
 $('wf').addEventListener('submit', e => {
   e.preventDefault();
   const n = $('wn').value.trim(), m = $('wm').value.trim();
