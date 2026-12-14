@@ -1,4 +1,6 @@
-# Undangan Pernikahan — Elizabeth & William
+# Undangan Pernikahan — Rifgi & Idni
+
+Gaya: Ivory line-art — gading, coklat susu (#A38966), ornamen garis dengan parallax.
 
 Website undangan statis — murni HTML, CSS, dan JavaScript, tanpa build dan tanpa backend. Siap di-deploy ke Cloudflare Pages.
 
@@ -22,16 +24,15 @@ Tips: kompres foto (lebar ±1200px, < 300 KB) agar cepat dibuka di HP.
 ## Mengubah isi
 
 Teks ada di `index.html`; countdown & lokasi file aset ada di `script.js` (blok `CONFIG`). Cari teks berikut untuk diganti:
-- Nama: `Elizabeth`, `William`, `Elizabeth Grace`, `William Arthur`, nama orang tua
+- Nama orang tua: ganti tanda `…` pada bagian Mempelai
 - Tanggal: `5 April 2027`, `05.04.2027`, `05 · 04 · 2027`
-- Countdown (`script.js`): `2027-04-05T16:00:00+07:00`
+- Countdown & kalender (`script.js`, blok `CONFIG`): `WEDDING_DATE`, `CAL_YEAR`, `CAL_MONTH`, `CAL_DAY` — kalender dibuat otomatis
 - Kalender Google: `dates=20270405T090000Z/20270405T160000Z` (jam dalam UTC = WIB − 7)
-- Kalender bulan: diisi untuk April 2027 (tanggal 5 ditandai hati). Jika tanggal berubah, minta dibuatkan ulang.
 - Lokasi: `The Crystal Horizon Villa`, alamat, dan link `maps.google.com/?q=...`
-- Rekening: `BCA`, `1234 5678 90`, `a.n. Elizabeth Grace`
+- Rekening: `BCA`, `1234 5678 90`, `a.n. Idni`
 - Batas RSVP: `29 Maret 2027`
-- Hashtag: `#ElizabethWilliam`
-- Hapus baris catatan kecil `class="note"` setelah data asli dimasukkan.
+- Hashtag: `#RifgiIdni`
+- Warna utama: ubah `--milk` di `style.css`
 
 ## Nama tamu personal
 
