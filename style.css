@@ -47,7 +47,7 @@ p{margin:0}
 .eyebrow{font:400 11px var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--milk);margin-bottom:10px}
 .sec h2{font-size:34px;color:var(--ink)}
 .lead{color:var(--soft);font-size:14px;max-width:32ch;margin:14px auto 0}
-.names{font-size:44px;line-height:1;color:var(--ink)}
+.names{font-family:var(--serif);font-weight:400;font-size:44px;line-height:1;color:var(--ink)}
 .names span{display:block;font-style:italic;font-size:.55em;color:var(--milk);margin:6px 0 2px}
 .names.big{font-size:52px}
 .names.sm{font-size:26px}
@@ -75,7 +75,7 @@ p{margin:0}
 @media(max-height:680px){.cv{height:320px}.cover .names{font-size:38px}.to{margin:18px 0 14px}}
 
 /* ---------- kartu utama ---------- */
-.card{position:relative;z-index:1;width:min(460px,100%);margin:0 auto;background:var(--ivory);box-shadow:0 0 0 1px var(--line),0 30px 80px rgba(80,60,30,.12);overflow:hidden}
+.card{position:relative;z-index:1;width:100%;max-width:460px;margin:0 auto;container-type:inline-size;background:var(--ivory);box-shadow:0 0 0 1px var(--line),0 30px 80px rgba(80,60,30,.12);overflow:hidden}
 .sec{position:relative;padding:100px 32px;text-align:center}
 .sec>*:not(.o){position:relative;z-index:1}
 .tone{background:var(--tone)}
@@ -151,6 +151,7 @@ cite{display:block;margin-top:16px;font:400 11px var(--sans);letter-spacing:.24e
 .gi-ic{width:28px;height:28px;color:var(--milk);display:block;margin:0 auto 14px}
 #giftSec .lead{margin-bottom:28px}
 .giftbox{margin-top:34px;display:grid;gap:14px;text-align:left}
+.banks{display:grid;gap:14px}
 .bank{border:1px solid var(--milk);padding:20px;background:var(--ivory)}
 .bank .b{font:400 11px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--milk)}
 .bank .no{font:400 26px var(--serif);letter-spacing:.06em;color:var(--ink);margin:6px 0 2px}
@@ -202,7 +203,69 @@ legend{font:400 10px var(--sans);letter-spacing:.28em;text-transform:uppercase;c
 .mus.on svg{animation:spin 6s linear infinite}
 @keyframes spin{to{rotate:360deg}}
 
+/* =========================================================
+   RESPONSIVE
+   ≤ 480px  : HP kecil
+   ≥ 700px  : tablet — kartu melebar, beberapa bagian jadi 2 kolom
+   ≥ 1024px : desktop — layar terbagi, panel nama diam di kiri
+   ========================================================= */
+.side{display:none}
+
 @media(max-width:480px){
-  .sec{padding:90px 26px}
-  .names.big{font-size:46px}
+  .sec{padding:88px 22px}
+  .names.big{font-size:44px}
+  .sec h2{font-size:30px}
+  .cd b{font-size:28px}
+  .ev-d{font-size:64px}
+}
+@media(max-width:360px){
+  .cover .names{font-size:38px}
+  .cv{height:330px}
+  .photo{width:170px;height:230px}
+  .bank .no{font-size:22px}
+  .cd span{font-size:9px;letter-spacing:.12em}
+}
+
+/* tablet */
+@media(min-width:700px){
+  body{padding:48px 0}
+  body.locked{padding:0}
+  .card{max-width:720px}
+  .bg .o{opacity:.6}
+}
+
+/* tata letak di dalam kartu yang lebar (container query) */
+@container (min-width:600px){
+  .sec{padding:130px 72px}
+  .lead{max-width:46ch}
+  blockquote{max-width:52ch;margin-inline:auto}
+  .pps{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:8px}
+  .pps .amp{margin:110px 0 0}
+  .evs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin-top:10px}
+  .banks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .giftbox{max-width:620px;margin-inline:auto}
+  form,.wl,.thanks{max-width:480px;margin-inline:auto;width:100%}
+  .gw{gap:12px}
+  .cal{width:300px}
+  .cd{max-width:520px;margin-inline:auto}
+  .cd b{font-size:42px}
+}
+
+/* desktop: layar terbagi */
+@media(min-width:1024px){
+  body,body.locked{padding:0}
+  body.opened{display:grid;grid-template-columns:minmax(0,1fr) clamp(460px,40vw,580px);align-items:start}
+  .bg{display:none}
+  .side{grid-column:1;position:sticky;top:0;height:100vh;display:grid;place-items:center;overflow:hidden;background:var(--tone);border-right:1px solid var(--line)}
+  .side .o{opacity:.75}
+  .side-in{position:relative;z-index:1;text-align:center}
+  .s-arch{width:clamp(300px,26vw,400px);height:clamp(420px,62vh,580px)}
+  .s-arch .names{font-size:clamp(52px,4.6vw,76px)}
+  .side-tag{margin-top:34px;font:400 12px var(--sans);letter-spacing:.32em;color:var(--milk)}
+  .card{grid-column:2;max-width:none;margin:0;box-shadow:none}
+  .mus{right:24px;bottom:24px}
+}
+@media(min-width:1024px) and (max-height:640px){
+  .s-arch{height:420px;width:300px}
+  .s-arch .names{font-size:48px}
 }

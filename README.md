@@ -5,6 +5,14 @@ Semua ornamen adalah gambar vektor (SVG) di dalam `index.html`, bergerak paralla
 
 Murni HTML, CSS, dan JavaScript — tanpa build, tanpa backend. Siap untuk Cloudflare Pages.
 
+## Tampilan responsif
+
+- **HP (< 700px):** satu kolom penuh.
+- **Tablet (700–1023px):** kartu melebar hingga 720px; mempelai, Akad/Resepsi, dan rekening tampil berdampingan.
+- **Desktop (≥ 1024px):** layar terbagi — panel nama mempelai diam di kiri (ornamennya tetap parallax), undangan bergulir di kanan.
+
+Batas ukuran bisa diubah di bagian `RESPONSIVE` paling bawah `style.css`.
+
 ## Struktur halaman
 
 1. Sampul · nama tamu · Open Invitation

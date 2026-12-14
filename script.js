@@ -66,7 +66,7 @@ function draw() {
   ticking = false;
   const vh = innerHeight;
   for (const e of layers) {
-    if (e.parentElement.classList.contains('bg')) {
+    if (e.parentElement.classList.contains('bg') || e.parentElement.classList.contains('side')) {
       e.style.transform = `translate3d(0,${(-scrollY * e.dataset.sp).toFixed(1)}px,0)`;
       continue;
     }
@@ -83,7 +83,7 @@ if (!reduce) { addEventListener('scroll', req, {passive: true}); addEventListene
 const io = new IntersectionObserver(es => {
   for (const x of es) if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); }
 }, {threshold: 0.12});
-const observeAll = () => document.querySelectorAll('main .rv, main .draw').forEach(e => io.observe(e));
+const observeAll = () => document.querySelectorAll('main .rv, main .draw, .side .draw').forEach(e => io.observe(e));
 
 /* musik: file mp3, cadangan melodi kotak musik */
 const audio = new Audio(); audio.loop = true; audio.preload = 'auto'; audio.src = CONFIG.MUSIC;
